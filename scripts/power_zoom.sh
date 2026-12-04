@@ -61,19 +61,19 @@ check_pz_status() {
     for pzp in "${pow_zoomed_panes[@]}"; do
         placeholder="$(echo "$pzp" | cut -d= -f 1)"
         zoomed="$(echo "$pzp" | cut -d= -f 2)"
-        if [[ $zoomed = "$this_id" ]]; then
-            if [[ $1 = "$is_zoomed" ]]; then
+        if [[ $zoomed == "$this_id" ]]; then
+            if [[ $1 == "$is_zoomed" ]]; then
                 # Since this check won't update the list of zoomed panes
                 # its ok to return early
                 return # implicit true
-            elif [[ $1 = "$get_placeholder" ]]; then
+            elif [[ $1 == "$get_placeholder" ]]; then
                 result=$placeholder
                 do_update=true
                 #  this will result in unzooming, so don't save current pair
                 #  in the update
                 continue
             fi
-        elif [[ $placeholder = "$this_id" ]] && [[ $1 = "$get_zoomed" ]]; then
+        elif [[ $placeholder == "$this_id" ]] && [[ $1 == "$get_zoomed" ]]; then
             result=$zoomed
             #  won't be doing updates this run, this will just trigger recursion
             #  by the caller, when unzooming and list update will happen,

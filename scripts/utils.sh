@@ -97,7 +97,7 @@ normalize_bool_param() {
     local prefix
 
     # log_it "normalize_normalize_bool_param($nbp_param, $nbp_default) [$nbp_variable_name]"
-    [[ "${nbp_param%"${nbp_param#?}"}" = "@" ]] && {
+    [[ "${nbp_param%"${nbp_param#?}"}" == "@" ]] && {
         #
         #  If it starts with "@", assume it is a tmux option, thus
         #  read its value from the tmux environment.
